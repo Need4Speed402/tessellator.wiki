@@ -1,10 +1,10 @@
 This is essentially a wrapper for shaders in WebGL. It is ether a ```VERTEX_SHADER``` or a ```FRAGMENT_SHADER``` to be pared by a [```Tessellator.Program```](Program).
 
+This is a resource so it includes a ```.dispose()``` function and is added to the global list of resources located in the main [```Tessellator```](Tessellator) context.
+
 ###Constructor
  - ```Tessellator.Shader(Tessellator tessellator, <optional>type)```
 This will create a shader with the passed [```Tessellator```](Tessellator) to be the context that the shader will run appon. A shader created with 'Tessellator A' will not work with a [```Tessellator.Program```](Program) from 'Tessellator B'. The type is ether a [```Tessellator.VERTEX_SHADER```](Contant) or a [```Tessellator.FRAGMENT_SHADER```](Contant) constant. If omitted, then the type will have to be set by the ```.create()``` function later.
-
-This is a resource so it includes a ```.dispose()``` function and is added to the global list of resources located in the main tessellator context.
 
 ###Functions
  - ```.create(type)```  
