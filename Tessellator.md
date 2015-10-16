@@ -6,4 +6,6 @@ This will create a new Tessellator object with default properties. The Tessellat
  - Tessellator(DOMElement)  
 This will create a new Tessellator object with default properties. The argument passed must be a ```<canvas>``` element or an exception will be thrown.
  - Tessellator(String)  
-This will create a new Tessellator object with default properties. The argument passed is assumed to be an existing dom element's id and will automatically call ```getElementById(`;
+This will create a new Tessellator object with default properties. The argument passed is assumed to be an existing dom element's id and will automatically call ```getElementById()```.
+ - Tessellator(..., Object)
+This will create a new Tessellator object with custom properties defined by the object. The '...' argument is any of the previous specification listed so you can pass a DOMElement or a String as the '...' argument.
