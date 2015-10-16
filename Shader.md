@@ -65,6 +65,12 @@ This is a flag set to true if this resource is disposed. Calling ```.dispose()``
   - DEFAULT: false
   - SEE: ```.dispose()```
 
+***
+
+ - ```.type```  
+This value is set to whatever was passed within the constructor or with the ```.create()``` function.
+  - SEE: ```.create()```
+
 ###Internal
  - ```.onLink[Tessellator.Shader shader]```  
 this is a function that will be called by a [```Tessellator.Program```](Program) when this shader is linked to it.  
