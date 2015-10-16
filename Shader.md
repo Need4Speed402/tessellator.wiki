@@ -55,7 +55,7 @@ SEE: [```Tessellator.Program```](Program)
 
 ***
 
- - ```.onProgramLoad[Tessellator.Shader shader]```
+ - ```.onProgramLoad[Tessellator.Shader shader]```  
 this is a function that will be called by a [```Tessellator.Program```](Program) when the program that has this shader linked is loaded and ready.  
 DEFAULT: empty function  
 SEE: [```Tessellator.Program```](Program) 
