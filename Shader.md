@@ -1,6 +1,6 @@
 This is essentially a wrapper for shaders in WebGL. It is ether a ```VERTEX_SHADER``` or a ```FRAGMENT_SHADER``` to be pared by a [```Tessellator.Program```](Program).
 
- - NOTE: This is a resource so it includes a ```.dispose()``` function. It is added to the global list of resources located in the main [```Tessellator```](Tessellator) context.
+ - NOTE: This is a resource so it includes a ```.dispose()``` function. This shader is added to the global list of resources located in the main [```Tessellator```](Tessellator) context.
 
 ###Constructor
  - ```Tessellator.Shader(Tessellator tessellator, <optional>type)```  
