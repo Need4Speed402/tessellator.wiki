@@ -1,6 +1,6 @@
 This is essentially a wrapper for shaders in WebGL. It is ether a ```VERTEX_SHADER``` or a ```FRAGMENT_SHADER``` to be pared by a [```Tessellator.Program```](Program).
 
-This is a resource so it includes a ```.dispose()``` function and is added to the global list of resources located in the main [```Tessellator```](Tessellator) context.
+ - NOTE: This is a resource so it includes a ```.dispose()``` function. It is added to the global list of resources located in the main [```Tessellator```](Tessellator) context.
 
 ###Constructor
  - ```Tessellator.Shader(Tessellator tessellator, <optional>type)```  
@@ -8,7 +8,7 @@ This will create a shader with the passed [```Tessellator```](Tessellator) to be
 
 ###Functions
  - ```.create(type)```  
-The supplied type value must be a [```Tessellator.VERTEX_SHADER```](Contant) or a [```Tessellator.FRAGMENT_SHADER```](Contant) constant. This will tell the shader what type it is. This needs to be called before passing the code to the shader. The type may also be passed in the constructor so calling this function map not be needed.  
+The supplied type value must be a [```Tessellator.VERTEX_SHADER```](Contant) or a [```Tessellator.FRAGMENT_SHADER```](Contant) constant. This will tell the shader what type it is. This needs to be called before passing the code to the shader. The type may also be passed in the constructor so calling this function map not be needed.
   - NOTE: you may reset the exciting type that this shader is set with as long as the shader has not compiled yet.  
   - THROWS: if the shader is already complied and ready  
 
@@ -21,7 +21,7 @@ The supplied type value must be a [```Tessellator.VERTEX_SHADER```](Contant) or 
 ***
 
  - ```.load(String source)```  
-This shader will compile the source code passed at this point, the shader is ready.
+This shader will compile the source code passed at this point, the shader is ready. If this shader was previously disposed, the ```.disposed``` flag is cleared and the shader recreated.
   - NOTE: ```.source``` will be set with the source string object passed.  
   - SEE: ```.getSource()```  
   - THROWS: if the source object is null.  
@@ -30,22 +30,40 @@ This shader will compile the source code passed at this point, the shader is rea
 
  - ```.loadDOM(DOMElement dom)```  
 this will aquire the text from the dom element pass it to the ```.load()``` function.
+  - SEE: ```.load()```
 
 ***
 
  - ```.loadRemote(String url)```  
-this will load the url and pass resource to the ```.load()``` function.
+This will load the url and pass resource to the ```.load()``` function.  
+  - SEE: ```.load()```
 
 ***
 
  - ```.getSource()```  
   - RETURNS: the source code of the shader if it is available.  
   - NOTE: if the shader is not compiled (```.load()``` was not called) this will return null.
+  - SEE: ```.load()```
 
 ***
 
  - ```.dispose()```  
-this will release all resources associated with this shader. When done using this shader, call this function or else the shader will never be removed from graphics memory.
+this will release all resources associated with this shader. When done using this shader, call this function or else the shader will never be removed from graphics memory. If you call ```.load()``` then the shader will be recreated as if the object was not disposed.
+  - SEE: ```.load()```
+
+***
+
+ - ```.disposable```  
+This variable dictates whether this shader can be disposed by inheritence. For example: if I call ```Tessellator.Program.dispose()``` if the ```.disposable``` flag is set to false, it will call ```.dispose()``` and dispose this object. It does not matter what this variable is set to if you call this function yourself.
+  - SEE: ```.disposed```
+  - DEFAULT: true
+
+***
+
+ - ```.disposed```  
+This is a flag set to true if this resource is disposed. Calling ```.dispose()``` this flag will be set to true.
+  - DEFAULT: false
+  - SEE: ```.dispose()```
 
 ###Internal
  - ```.onLink[Tessellator.Shader shader]```  
@@ -56,6 +74,6 @@ this is a function that will be called by a [```Tessellator.Program```](Program)
 ***
 
  - ```.onProgramLoad[Tessellator.Shader shader]```  
-this is a function that will be called by a [```Tessellator.Program```](Program) when the program that has this shader linked is loaded and ready.  
+This is a function that will be called by a [```Tessellator.Program```](Program) when the program that has this shader linked is loaded and ready.  
   - DEFAULT: empty function  
   - SEE: [```Tessellator.Program```](Program) 
