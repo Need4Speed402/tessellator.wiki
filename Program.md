@@ -25,7 +25,7 @@ This function will take all the linked shader and combine them into a single pro
 ***
 
  - ```.getLinked(Tessellator.Constant type)```  
-The supplied type value must be a [```Tessellator.VERTEX_SHADER```](Contant) or a [```Tessellator.FRAGMENT_SHADER```](Contant). This will iterate the linked shaders and return the one that
+The supplied type value must be a [```Tessellator.VERTEX_SHADER```](Contant) or a [```Tessellator.FRAGMENT_SHADER```](Contant). This will iterate the linked shaders and return the one that has it's ```.type``` property as the passed argument
   - RETURN: [```Tessellator.Shader```](Shader) if there is a linked shader with the type of the passed argument
   - RETURN: null
 
