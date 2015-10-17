@@ -1,6 +1,6 @@
 This links multiple [```Tessellator.Shader```](Shader) to create a usable program.
 
- - NOTE: This is a resource so it includes a ```.dispose()``` function. This shader is added to the global list of resources located in the main [```Tessellator```](Tessellator) context.
+ - NOTE: This is a resource so it includes a ```.dispose()``` function. This program is added to the global list of resources located in the main [```Tessellator```](Tessellator) context.
 
 ###Constructor
  - ```Tessellator.Program(<optional>Tessellator tessellator)```  
