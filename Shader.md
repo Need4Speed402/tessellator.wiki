@@ -3,11 +3,11 @@ This is essentially a wrapper for shaders in WebGL. It is ether a ```VERTEX_SHAD
  - NOTE: This is a resource so it includes a ```.dispose()``` function. This shader is added to the global list of resources located in the main [```Tessellator```](Tessellator) context.
 
 ###Constructor
- - ```Tessellator.Shader(Tessellator tessellator, <optional>type)```  
+ - ```Tessellator.Shader(Tessellator tessellator, <optional>Tessellator.Constant type)```  
 This will create a shader with the passed [```Tessellator```](Tessellator) to be the context that the shader will run appon. A shader created with 'Tessellator A' will not work with a [```Tessellator.Program```](Program) from 'Tessellator B'. The type is ether a [```Tessellator.VERTEX_SHADER```](Contant) or a [```Tessellator.FRAGMENT_SHADER```](Contant) constant. If omitted, then the type will have to be set by the ```.create()``` function later.
 
 ###Functions
- - ```.create(type)```  
+ - ```.create(Tessellator.Constant type)```  
 The supplied type value must be a [```Tessellator.VERTEX_SHADER```](Contant) or a [```Tessellator.FRAGMENT_SHADER```](Contant) constant. This will tell the shader what type it is. This needs to be called before passing the code to the shader. The type may also be passed in the constructor so calling this function map not be needed.
   - NOTE: you may reset the exciting type that this shader is set with as long as the shader has not compiled yet.  
   - THROWS: if the shader is already complied and ready  
@@ -49,12 +49,13 @@ This will load the url and pass resource to the ```.load()``` function.
 
  - ```.dispose()```  
 this will release all resources associated with this shader. When done using this shader, call this function or else the shader will never be removed from graphics memory. If you call ```.load()``` then the shader will be recreated as if the object was not disposed.
+  - NOTE: The ready state of the shader is cleared.
   - SEE: ```.load()```
 
 ***
 
  - ```.disposable```  
-This variable dictates whether this shader can be disposed by inheritence. For example: if I call ```Tessellator.Program.dispose()``` if the ```.disposable``` flag is set to false, it will call ```.dispose()``` and dispose this object. It does not matter what this variable is set to if you call this function yourself.
+This variable dictates whether this shader can be disposed by inheritance. For example: if I call ```Tessellator.Program.dispose()``` if the ```.disposable``` flag is set to false, it will call ```.dispose()``` and dispose this object. It does not matter what this variable is set to if you call this function yourself.
   - SEE: ```.disposed```
   - DEFAULT: true
 
@@ -83,3 +84,9 @@ this is a function that will be called by a [```Tessellator.Program```](Program)
 This is a function that will be called by a [```Tessellator.Program```](Program) when the program that has this shader linked is loaded and ready.  
   - DEFAULT: empty function  
   - SEE: [```Tessellator.Program```](Program) 
+
+***
+
+ - ```.setReady()```  
+  - RETURN: the ready state of this shader.
+  - SEE: ```.isReady()```
