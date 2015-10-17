@@ -99,3 +99,9 @@ This is a object that manages all the uniforms used by this program
   - SEE: [```Tessellator.UniformManager```](UniformManger)
   - DEFAULT: null
   - NOTE: this property will be set once the first shader is linked.
+
+***
+
+ - ```.listener[Tessellator.Program program]```  
+ A variable set by other classes to listen for when this program is ready to be used. This is simply a callback function with the argument being ```this``` passed back.
+  - DEFAULT: null
