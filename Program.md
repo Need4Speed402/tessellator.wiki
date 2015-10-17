@@ -5,7 +5,7 @@ This links multiple [```Tessellator.Shader```](Shader) to create a usable progra
 ###Constructor
  - ```Tessellator.Program(<optional>Tessellator tessellator)```  
 Constructs a new ```Tessellator.Program``` object. If the [Tessellator](Tessellator) object is not suplied then
-this program will inherit a tessellator object from a linked [```Tessellator.Shader```](Shader).
+this program will inherit a [Tessellator](Tessellator) object from a linked [```Tessellator.Shader```](Shader).
 
 ###Functions
  - ```.link(Tessellator.Shader shader)```  
