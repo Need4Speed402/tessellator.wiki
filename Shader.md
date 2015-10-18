@@ -8,7 +8,7 @@ This will create a shader with the passed [```Tessellator```](Tessellator) to be
 
 ###Functions
  - ```.create(Tessellator.Constant type)```  
-The supplied type value must be a [```Tessellator.VERTEX_SHADER```](Contant) or a [```Tessellator.FRAGMENT_SHADER```](Contant) constant. This will tell the shader what type it is. This needs to be called before passing the code to the shader. The type may also be passed in the constructor so calling this function map not be needed.
+The supplied type value must be a [```Tessellator.VERTEX_SHADER```](Contant) or a [```Tessellator.FRAGMENT_SHADER```](Contant) constant. This will tell the shader what type it is. This needs to be called before passing the code to the shader. The type may also be passed in the constructor so calling this function may not be needed.
   - NOTE: you may reset the exciting type that this shader is set with as long as the shader has not compiled yet.  
   - THROWS: if the shader is already complied and ready  
 
@@ -16,7 +16,7 @@ The supplied type value must be a [```Tessellator.VERTEX_SHADER```](Contant) or 
 
  - ```.isReady()```  
   - RETURNS: a boolean that is true if the shader is ready to be used.  
-  - NOTE: a shader can be added to a [```Tessellator.Program```](Program)  even though the shader is not ready. It will simply wait for the shader until it is ready.  
+  - NOTE: a shader can be added to a [```Tessellator.Program```](Program) even though the shader is not ready. It will simply wait for the shader until it is ready.  
 
 ***
 
