@@ -2,7 +2,7 @@ This is a [```Renderer```](RendererAbstract) that is mostly used for post proces
 
 The main idea is that the renderers buffers the output put out by the passed renderer so that it can be used later or modified. It uses a custom ```Frame Buffer Object (FBO)``` to render to first then renders that FBO through a separate shader onto the system provided FBO or through another ```Tessellator.BufferedRenderer```
 
-EXTENDS: [```Tessellator.RendererAbstract```](RendererAbstract)
+EXTENDS: [```Tessellator.FullScreenRenderer```](FullScreenRenderer)
 
 ###Constructor
 - ```Tessellator.BufferedRenderer(Tessellator.Program shader, Tessellator.RendererAbstract renderer, <optional>float res, <optional>Array bufferAttachments)```  
