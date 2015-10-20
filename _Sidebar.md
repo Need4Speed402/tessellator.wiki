@@ -6,6 +6,7 @@
     - renderers  
         [RendererAbstract](RendererAbstract)  
         [ModelRenderer](ModelRenderer)  
+        [BufferedRenderer](BufferedRenderer)
 
     - shaders  
         [Shader](Shader)  
