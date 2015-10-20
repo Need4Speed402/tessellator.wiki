@@ -7,6 +7,7 @@
         [RendererAbstract](RendererAbstract)  
         [ModelRenderer](ModelRenderer)  
         [BufferedRenderer](BufferedRenderer)
+        [FullScreenRenderer](FullScreenRenderer)
 
     - shaders  
         [Shader](Shader)  
