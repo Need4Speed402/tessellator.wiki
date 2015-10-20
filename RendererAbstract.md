@@ -53,3 +53,13 @@ This is the function that does all the heavy lifting. Everything that the render
 NOTE: this function will only be called when the program is sure that the renderer is ready to render via the ```.init()``` function.  
 NOTE: this function needs to be extended by its subclasses. If not, an exception is thrown.  
 NOTE: the arg object can be anything. It is only a argument that is supposed to assist in rendering. It is up to the subclass to define whether this argument should be set to a value or not.
+
+###Uniforms
+- ```window```  
+A vec2 that represents the resolution of the rendering target.
+ - INHERITER: ```Tessellator.Program.UNIFY_WINDOW```. This inheriter adds the call to ```WenGLRenderingContext.viewport()``` to notify WebGL of the rendering target.
+
+***
+
+- ```time```  
+A float that increments one unit per second that is 0 at creation of the renderer.
