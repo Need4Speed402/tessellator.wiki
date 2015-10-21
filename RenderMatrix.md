@@ -1,5 +1,33 @@
 The ```Tessellator.RenderMatrix``` class handles the state of WebGL when rendering. When creating a new [```Renderer```](RendererAbstract) you will need to know the functions of this class in order to change the state of WebGL. The [```Renderer```](RendererAbstract) should automatically create this class for you so you don't need to know about the constructors.
 
+The main use of the ```Tessellator.RenderMatrix``` is to save and then later restore the state of WebGL unsing ```.copy()``` will create a copy ```Tessellator.RenderMatrix``` which is totally independent of the one that was copied from.
+
+###Usage  
+```JavaScript
+var renderer = ...;
+var obj1 = new Tessellator.Object(...);
+var obj2 = new Tessellator.Object(...);
+
+var matrix = new Tessellator.RenderMatrix(renderer);
+
+//set our uniforms.
+matrix.set("vector2", Tessellator.vec2(3, 7)):
+matrix.set("floating", .5);
+
+//render first object with "floating" uniform set to 0.5
+obj1.render(matrix);
+
+var matrix2 = matrix.copy();
+matrix2.set("floating", 1.5);
+
+//obj2 rendered with "floating" as 1.5
+//obj2 is also rendered with "vector2" as (3, 7)
+obj2.render(matrix2);
+
+//obj2 rendered with "floating" uniform as 0.5
+obj2.render(matrix);
+```
+
 ### Constructor
 - ```RenderMatrix(RendererAbstract renderer, <optional>RenderMatrix parent)```  
 Constructs a new ```RenderMatrix```
